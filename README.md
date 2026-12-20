@@ -1,6 +1,26 @@
-# <img src="https://cdn-icons-png.flaticon.com/512/4712/4712059.png" width="40" height="40" alt="AgentTrace logo" style="vertical-align:middle;"/> AgentTrace
+<div align="center">
 
-[![PyPI version](https://badge.fury.io/py/agenttrace.svg)](https://badge.fury.io/py/agenttrace)
+<img src="https://cdn-icons-png.flaticon.com/512/4712/4712059.png" width="80" height="80" alt="AgentTrace logo"/>
+
+# AgentTrace
+
+<pre>
+      ___________
+     /           \
+    |  O    O    |  🔴 REC
+    |    ---     |
+    |  _________ |
+    | /         \|
+    | | AGENT    |
+    | | TRACE    |
+     \___________/
+         |  |
+         |__|  ✈️ Flight recorder for agents
+</pre>
+
+**The black-box flight recorder for AI agents.** Trace every decision, tool call, file change, and execution step — in one ordered timeline.
+
+[![PyPI](https://badge.fury.io/py/agenttrace.svg)](https://badge.fury.io/py/agenttrace)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/)
 [![Stars](https://img.shields.io/github/stars/yasirusman85/AgentTrace?style=social)](https://github.com/yasirusman85/AgentTrace/stargazers)
@@ -9,39 +29,43 @@
 [![Pull Requests](https://img.shields.io/github/issues-pr/yasirusman85/AgentTrace)](https://github.com/yasirusman85/AgentTrace/pulls)
 [![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
 
----
-
-**Trace every agent decision, tool call, file change, and execution step in one timeline.** 🕒🔍
-
-AgentTrace is a lightweight Python tracing library for AI agents. It records every decision, tool call, file change, and execution step into a single ordered timeline you can filter, export, and visualize — so you never lose track of what your agent actually did.
+</div>
 
 ---
 
-## 🚀 What it does
+## 🎯 You know the problem.
 
-Modern agentic systems are opaque. A single user request can spawn dozens of tool calls, LLM decisions, and filesystem mutations scattered across functions, threads, and async tasks. AgentTrace gives you:
-
-- **One timeline** — every event, in order, with full context (input, output, duration, parent link).
-- **Four event types** — `decision`, `tool_call`, `file_change`, `execution_step`.
-- **Zero-instrumentation decorators** — wrap functions or blocks with `@trace` / `with trace():`.
-- **Thread-safe recording** — a global `tracer` singleton guarded by a lock.
-- **Export anywhere** — JSON for pipelines, HTML for humans.
-- **CLI** — run scripts, print summaries, export reports.
+Your agent spins up ten tool calls, writes three files, makes four LLM decisions — and then something breaks. You ask "what happened?" and the agent says nothing. AgentTrace puts a flight recorder inside your agent. Every action, in order, with full context.
 
 ---
 
-## ✨ Features
+## 📊 Numbers
 
-| Feature | Description |
-|---------|-------------|
-| 📋 **Unified timeline** | Every agent action recorded as a single ordered event stream. |
-| 🔍 **Filtering** | Filter by event type or agent ID, sort, slice, and summarize. |
-| ⏱️ **Timing** | Automatic `duration_ms` on every traced block and call. |
-| 🧵 **Thread-safe** | Lock-protected event recording, safe across threads. |
-| 🌐 **HTML export** | Beautiful, syntax-highlighted HTML reports via Pygments. |
-| 📄 **JSON export** | Machine-readable trace dumps for storage and CI. |
-| 💻 **CLI** | `agenttrace run`, `agenttrace timeline`, `agenttrace export`. |
-| 🧩 **Decorator & context manager** | Use `@trace` on functions or `with trace():` around blocks. |
+- **4 event types** — `decision`, `tool_call`, `file_change`, `execution_step`
+- **1 timeline** — every event, ordered, with input, output, duration, and parent link
+- **2 exports** — JSON for pipelines, HTML for humans
+- **0 configuration** — drop in the decorator, start tracing
+
+---
+
+## ✨ What it does
+
+Modern agentic systems are opaque. A single user request spawns dozens of tool calls, LLM decisions, and filesystem mutations scattered across functions, threads, and async tasks. AgentTrace records every event into a single ordered timeline you can filter, sort, slice, and export — so you never lose track of what your agent actually did.
+
+---
+
+## 🚀 Features
+
+| Feature | What it gives you |
+|---------|-------------------|
+| 📋 **Unified timeline** | Every agent action as one ordered event stream |
+| 🔍 **Filtering** | Filter by event type or agent ID, sort, slice, summarize |
+| ⏱️ **Automatic timing** | `duration_ms` on every traced block and call |
+| 🧵 **Thread-safe** | Lock-protected recording across threads and async |
+| 🌐 **HTML export** | Syntax-highlighted HTML reports via Pygments |
+| 📄 **JSON export** | Machine-readable trace dumps for storage and CI |
+| 💻 **CLI** | `agenttrace run`, `agenttrace timeline`, `agenttrace export` |
+| 🧩 **Decorator & context manager** | `@trace` on functions or `with trace():` around blocks |
 
 ---
 
@@ -63,21 +87,21 @@ pip install -r requirements.txt
 
 ---
 
-## 🚦 Quick start
+## ⚡ Quick start
 
-### Decorator usage
+### Decorator
 
 ```python
-from agenttrace import trace, tracer
+from agenttrace import trace
 
 @trace(name="plan_task", agent_id="agent-1", type="decision")
 def plan(goal):
     return {"steps": ["research", "write", "review"]}
 
-result = plan("Build a weather agent")
+plan("Build a weather agent")
 ```
 
-### Context manager usage
+### Context manager
 
 ```python
 from agenttrace import trace
@@ -88,7 +112,7 @@ with trace(name="fetch_weather", agent_id="agent-1", type="tool_call") as event:
     event["output"] = data
 ```
 
-### Exporting a trace
+### Export
 
 ```python
 from agenttrace import tracer
@@ -99,7 +123,7 @@ tracer.export_html("trace.html")
 
 ---
 
-## 📊 Timeline output
+## 📋 Timeline output
 
 Each event is a JSON object:
 
@@ -154,21 +178,14 @@ flowchart TD
 
 ## 💻 CLI usage
 
-Run a script with tracing enabled:
-
 ```bash
+# Run a script with tracing enabled
 agenttrace run my_agent.py
-```
 
-Print a timeline summary from a trace file:
-
-```bash
+# Print a timeline summary from a trace file
 agenttrace timeline trace.json
-```
 
-Export a trace to HTML:
-
-```bash
+# Export a trace to HTML
 agenttrace export trace.json trace.html
 ```
 
@@ -178,19 +195,19 @@ agenttrace export trace.json trace.html
 
 | API | Signature | Description |
 |-----|-----------|-------------|
-| `tracer` | `Tracer()` singleton | Global tracer instance, auto-started. |
-| `trace` | `trace(name, agent_id, type, parent_id, **metadata)` | Context manager and decorator for recording events. |
-| `tracer.start()` | `-> None` | Enable event recording. |
-| `tracer.stop()` | `-> None` | Disable event recording. |
-| `tracer.record(event)` | `(dict) -> None` | Record a raw event dict (thread-safe). |
-| `tracer.get_timeline()` | `-> Timeline` | Return a `Timeline` of all recorded events. |
-| `tracer.export_json(path)` | `(str) -> None` | Write all events as JSON to `path`. |
-| `tracer.export_html(path)` | `(str) -> None` | Write all events as HTML to `path`. |
-| `Timeline.filter_by_type(type)` | `(str) -> Timeline` | Filter events by type. |
-| `Timeline.filter_by_agent(agent_id)` | `(str) -> Timeline` | Filter events by agent ID. |
-| `Timeline.sort(key, reverse)` | `(str, bool) -> Timeline` | Return a sorted copy. |
-| `Timeline.slice(start, end)` | `(int, int) -> Timeline` | Return a sliced copy. |
-| `Timeline.stats()` | `-> dict` | Summary stats (counts, avg/max duration). |
+| `tracer` | `Tracer()` singleton | Global tracer instance |
+| `trace` | `trace(name, agent_id, type, ...)` | Context manager and decorator |
+| `tracer.start()` | `-> None` | Enable event recording |
+| `tracer.stop()` | `-> None` | Disable event recording |
+| `tracer.record(event)` | `(dict) -> None` | Record a raw event dict |
+| `tracer.get_timeline()` | `-> Timeline` | Return all recorded events |
+| `tracer.export_json(path)` | `(str) -> None` | Write events as JSON |
+| `tracer.export_html(path)` | `(str) -> None` | Write events as HTML |
+| `Timeline.filter_by_type(type)` | `(str) -> Timeline` | Filter events by type |
+| `Timeline.filter_by_agent(agent_id)` | `(str) -> Timeline` | Filter events by agent ID |
+| `Timeline.sort(key, reverse)` | `(str, bool) -> Timeline` | Return a sorted copy |
+| `Timeline.slice(start, end)` | `(int, int) -> Timeline` | Return a sliced copy |
+| `Timeline.stats()` | `-> dict` | Counts, avg/max duration |
 
 ---
 
@@ -209,7 +226,7 @@ agenttrace export trace.json trace.html
 
 ## 🤝 Contributing
 
-Contributions are welcome! Please read the contributing guidelines before submitting pull requests.
+Contributions are welcome!
 
 1. Fork the repo
 2. Create your feature branch (`git checkout -b feature/amazing-feature`)
@@ -221,9 +238,22 @@ Please follow the [black](https://github.com/psf/black) code style and add tests
 
 ---
 
+## ❓ FAQ
+
+**Do I need to instrument every function?**
+No. Wrap the entry points that matter with `@trace` or `with trace():` and let the recorder handle the rest.
+
+**Is it safe for production?**
+Yes. Recording is thread-safe and can be toggled on/off with `tracer.start()` / `tracer.stop()`.
+
+**What formats can I export?**
+JSON for pipelines and CI, HTML for human review.
+
+---
+
 ## 📄 License
 
-Distributed under the MIT License. See `LICENSE` for more information.
+MIT License. See `LICENSE` for details.
 
 ---
 
